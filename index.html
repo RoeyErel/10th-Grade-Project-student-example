@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>דף בית</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script src="js/auth.js"></script>
+    <script>
+        requireLogin();
+    </script>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">דף בית</a></li>
+                <li><a href="page1.html">רשימת סרטים</a></li>
+                <li><a href="page2.html">הוספת סרט</a></li>
+                <li><a href="page3.html">פרטי סרט</a></li>
+                <li><button onclick="logout()">התנתקות</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>ברוכים הבאים למערכת הסרטים</h1>
+        <p class="center">שלום <span id="userName"></span></p>
+
+        <div class="card center">
+            <h2>מה תרצה לעשות?</h2>
+            <p>אפשר לצפות ברשימת הסרטים או לבחור סרט מסוים ולראות את הפרטים שלו.</p>
+
+            <button onclick="goToMoviesList()">מעבר לרשימת הסרטים</button>
+            <button onclick="goToMovieDetails()">בחירת סרט ספציפי</button>
+        </div>
+    </div>
+
+    <script>
+        const currentUser = getCurrentUser();
+        document.getElementById("userName").textContent = currentUser.username;
+
+        function goToMoviesList() {
+            window.location.href = "page1.html";
+        }
+
+        function goToMovieDetails() {
+            window.location.href = "page3.html";
+        }
+    </script>
+</body>
+</html>

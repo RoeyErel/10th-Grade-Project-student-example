@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הרשמה</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script src="js/auth.js"></script>
+    <script>
+        redirectIfLoggedIn();
+    </script>
+
+    <div class="container">
+        <h1>הרשמה</h1>
+
+        <form id="registerForm">
+            <input type="text" id="registerUsername" placeholder="שם משתמש" required>
+            <input type="password" id="registerPassword" placeholder="סיסמה" required>
+            <button type="submit">הירשם</button>
+        </form>
+
+        <p class="center" id="registerMessage"></p>
+        <p class="center">
+            כבר יש לך משתמש? <a href="login.html">להתחברות</a>
+        </p>
+    </div>
+
+    <script>
+        const registerForm = document.getElementById("registerForm");
+        const registerMessage = document.getElementById("registerMessage");
+
+        registerForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const username = document.getElementById("registerUsername").value;
+            const password = document.getElementById("registerPassword").value;
+
+            const users = getUsers();
+
+            const userExists = users.find(function(user) {
+                return user.username === username;
+            });
+
+            if (userExists) {
+                registerMessage.textContent = "שם המשתמש כבר קיים";
+                return;
+            }
+
+            const newUser = {
+                username: username,
+                password: password
+            };
+
+            users.push(newUser);
+            saveUsers(users);
+
+            registerMessage.textContent = "נרשמת בהצלחה! מועבר להתחברות...";
+
+            setTimeout(function() {
+                window.location.href = "login.html";
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>התחברות</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script src="js/auth.js"></script>
+    <script>
+        redirectIfLoggedIn();
+    </script>
+
+    <div class="container">
+        <h1>התחברות</h1>
+
+        <form id="loginForm">
+            <input type="text" id="loginUsername" placeholder="שם משתמש" required>
+            <input type="password" id="loginPassword" placeholder="סיסמה" required>
+            <button type="submit">התחבר</button>
+        </form>
+
+        <p class="center" id="loginMessage"></p>
+        <p class="center">
+            אין לך משתמש? <a href="register.html">להרשמה</a>
+        </p>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        const loginMessage = document.getElementById("loginMessage");
+
+        loginForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const username = document.getElementById("loginUsername").value;
+            const password = document.getElementById("loginPassword").value;
+
+            const users = getUsers();
+
+            const foundUser = users.find(function(user) {
+                return user.username === username && user.password === password;
+            });
+
+            if (foundUser) {
+                setCurrentUser(foundUser);
+                window.location.href = "index.html";
+            } else {
+                loginMessage.textContent = "שם משתמש או סיסמה שגויים";
+            }
+        });
+    </script>
+</body>
+</html>

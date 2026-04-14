@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>פרטי סרט</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script src="js/auth.js"></script>
+    <script>
+        requireLogin();
+    </script>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">דף בית</a></li>
+                <li><a href="page1.html">רשימת סרטים</a></li>
+                <li><a href="page2.html">הוספת סרט</a></li>
+                <li><a href="page3.html">פרטי סרט</a></li>
+                <li><button onclick="logout()">התנתקות</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>בחירת סרט והצגת פרטים</h1>
+
+        <div class="center">
+            <select id="movieSelect"></select>
+            <button onclick="showMovieDetails('movieSelect', 'movieDetails')">הצג פרטים</button>
+        </div>
+
+        <div id="movieDetails"></div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        renderMovieSelect("movieSelect");
+    </script>
+</body>
+</html>
